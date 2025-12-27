@@ -23,3 +23,29 @@
 // FF	255
 // 100	256
 // The string will only contain characters 0–9 and A–F.
+
+function hexToDecimal(hex) {
+  console.log(hex);
+  const refString = '0123456789ABCDEF';
+
+  let decimalValue = 0;
+
+  // reverse the string to work right to left
+  const reverseHex = hex.split('').reverse().join('');
+  console.log(reverseHex);
+
+  // loop through to find the value
+  for (let i = 0; i < reverseHex.length; i++) {
+    let character = reverseHex[i];
+
+    // find the numeric value
+    let value = refString.indexOf(character);
+
+    // Math: value * (16 raised to the power of its position)
+    decimalValue += value * Math.pow(16, i);
+  }
+
+  return decimalValue;
+
+  // return hex;
+}
